@@ -288,9 +288,9 @@ export function generateInitialCrossTable(tournament: Tournament): CrossTableRow
   return ct
 }
 
-export function generateCrossTable(tournament: Tournament): CrossTableRow[] {
+export function generateCrossTable(tournament: Tournament, precomputedRanking?: TieBreaker[]): CrossTableRow[] {
   const ct = generateInitialCrossTable(tournament)
-  const ranking = generateRanking(tournament)
+  const ranking = precomputedRanking ?? generateRanking(tournament)
   const rank: number[] = []
   for (let i = 0; i < tournament.players.length+1; i++) {
     rank.push(0)
